@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Calendario dell'Avvento di Martina</title>
+<style>
+    body {
+        font-family: "Segoe UI", sans-serif;
+        background: linear-gradient(#a00000, #600000);
+        color: white;
+        text-align: center;
+        padding: 20px;
+    }
+
+    h1 {
+        margin-bottom: 20px;
+        text-shadow: 2px 2px 4px #000;
+    }
+
+    .calendar {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 12px;
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    .door {
+        border: 2px solid #0003;
+        border-radius: 6px;
+        padding: 20px 0;
+        font-size: 20px;
+        font-weight: bold;
+        cursor: pointer;
+        position: relative;
+        transition: transform 0.2s, opacity 0.3s;
+        user-select: none;
+        color: #fff;
+    }
+
+    .door:hover:not(.locked):not(.open) {
+        transform: scale(1.05);
+    }
+
+    .door.locked {
+        opacity: 0.35;
+        cursor: not-allowed;
+    }
+
+    .door.open {
+        background: #fff !important;
+        color: #600000;
+        cursor: default;
+    }
+
+    .content {
+        display: none;
+        font-size: 16px;
+        margin-top: 10px;
+    }
+
+    .door.open .content {
+        display: block;
+    }
+</style>
+</head>
+<body>
+
+<h1>🎅 Calendario dell'Avvento di Martina 🎁</h1>
+
+<div class="calendar" id="calendar"></div>
+
+<script>
+    const sorprese = [
+        "Bevi un buon tè o una tisana per iniziare il mese! ☕",
+        "Fai una passeggiata con la tua persona preferita.",
+        "Dai un abbraccio a chi vuoi tu.",
+        "Questa sera guarda il cielo: c'è la luna piena, esprimi un desiderio.",
+        "Fai qualcosa che ti rende felice.",
+        "Crea un bigliettino di Natale fai-da-te.",
+        "Coccolati e prepara un dolce.",
+        "Guarda il tuo film natalizio preferito. 🎬",
+        "Prepara la tua cena preferita.",
+        "Indossa il tuo outfit preferito.",
+        "Accendi una candela profumata e rilassati.",
+        "Ascolta il tuo album preferito.",
+        "Inizia bene la giornata: fai colazione in un posto speciale. 🥐",
+        "Scrivi una piccola lettera di Natale.",
+        "Fai una passeggiata al mercatino di Natale e compra una piccola decorazione natalizia per casa.",
+        "Di' qualcosa di gentile a una persona cara.",
+        "Guarda una puntata della tua serie preferita.",
+        "Concediti un calice di buon vino.",
+        "Guarda la puntata S6:E13 di THE OFFICE!",
+        "Leggi la tua poesia preferita.",
+        "Buono cinema per vedere il film che vuoi.",
+        "Scrivi i tuoi buoni propositi per il nuovo anno.",
+        "Prepara i biscottini di Natale con chi vuoi!",
+        "È quasi Natale! I regali ti aspettano sotto l'albero! 🎄"
+    ];
+
+    function randomColor() {
+        const colors = ["#e63946","#ffb703","#7cb518","#4895ef","#9d4edd","#e76f51","#2a9d8f","#ff9e00"];
+        return colors[Math.floor(Math.random() * colors.length)];
+    }
+
+    const today = new Date();
+    const currentDay = today.getMonth() === 11 ? today.getDate() : 0; 
+    // SE NON È DICEMBRE, currentDay = 0 → tutte le caselle sono bloccate
+
+    const calendar = document.getElementById("calendar");
+
+    for (let i = 1; i <= 24; i++) {
+        const color = randomColor();
+        const locked = i > currentDay ? "locked" : "";
+
+        const door = document.createElement("div");
+        door.className = `door ${locked}`;
+        door.style.background = color;
+        door.innerHTML = `
+            ${i}
+            <div class="content">${sorprese[i-1]}</div>
+        `;
+
+        door.onclick = function() {
+            if (door.classList.contains("locked") || door.classList.contains("open")) return;
+            door.classList.add("open");
+        };
+
+        calendar.appendChild(door);
+    }
+</script>
+</body>
+</html>
